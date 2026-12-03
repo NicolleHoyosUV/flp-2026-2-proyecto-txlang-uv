@@ -7,6 +7,7 @@
          "almacen.rkt"
          "valores.rkt"
          "primitivas.rkt"
+         "tipos.rkt"
          "interprete.rkt")
 
 (provide (all-defined-out))
@@ -15,13 +16,27 @@
   (lambda (v)
     (valor->texto-prim v)))
 
+<<<<<<< Updated upstream
+=======
+;; chequear-programa: programa -> programa
+;; Propósito: valida estáticamente los tipos del programa antes de evaluarlo.
+;; Si hay error de tipos, type-of-programa lanza eopl:error y detiene la ejecución.
+>>>>>>> Stashed changes
 (define chequear-programa
-  (lambda (pgm) pgm))
+  (lambda (pgm)
+    (type-of-programa pgm)
+    pgm))
 
+;; tipo-del-programa: string -> string
+;; Propósito: parsea un programa en texto, infiere/verifica su tipo y lo devuelve
+;; como cadena legible (usado por prueba-tipo en pruebas-txlang.rkt).
 (define tipo-del-programa
   (lambda (texto)
-    (eopl:error 'tipo-del-programa "El chequeador de tipos llega en la segunda entrega")))
+    (let* ((pgm (scan&parse texto))
+           (t (type-of-programa pgm)))
+      (tipo->texto t))))
 
+<<<<<<< Updated upstream
 (define interpretar
   (lambda (texto)
     (let ((pgm (scan&parse texto)))
@@ -34,3 +49,17 @@
 
 (define correr
   (lambda (texto) (valor->texto (interpretar texto))))
+=======
+;; interpretar: string -> valor
+;; Propósito: parsea, chequea tipos y evalúa. Si falla el chequeo de tipos,
+;; el programa nunca se ejecuta.
+(define interpretar
+  (lambda (texto)
+    (let ((pgm (scan&parse texto)))
+      (chequear-programa pgm)
+      (eval-program pgm))))
+
+(define correr
+  (lambda (texto)
+    (valor->texto (interpretar texto))))
+>>>>>>> Stashed changes
