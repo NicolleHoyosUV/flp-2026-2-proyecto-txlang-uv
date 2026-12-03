@@ -16,15 +16,13 @@
   (lambda (v)
     (valor->texto-prim v)))
 
-<<<<<<< Updated upstream
-=======
 ;; chequear-programa: programa -> programa
 ;; Propósito: valida estáticamente los tipos del programa antes de evaluarlo.
 ;; Si hay error de tipos, type-of-programa lanza eopl:error y detiene la ejecución.
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
+
+;; chequear-programa: programa -> programa
+;; Pendiente: lo reemplaza la Persona 3 con el chequeador de tipos.
+
 (define chequear-programa
   (lambda (pgm)
     (type-of-programa pgm)
@@ -39,8 +37,11 @@
            (t (type-of-programa pgm)))
       (tipo->texto t))))
 
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
+
+;; interpretar: string -> valor
+;; Propósito: parsea, chequea y evalúa. eval-program reinicia el almacén y la
+;; pila de transacciones y registra los record antes de evaluar.
+
 (define interpretar
   (lambda (texto)
     (let ((pgm (scan&parse texto)))
@@ -49,33 +50,42 @@
         (chequear-programa pgm)
         (cases programa pgm
           (un-programa (decls cuerpo)
+
+            (registrar-declaraciones! decls)
+            (value-of cuerpo (ambiente-vacio))))))))
+
+      (chequear-programa pgm)
+      (eval-program pgm))))
+
+
+(define correr
+  (lambda (texto) (valor->texto (interpretar texto))))
+
             (value-of cuerpo (ambiente-vacio))))))))
 
 (define correr
   (lambda (texto) (valor->texto (interpretar texto))))
-=======
+
 ;; interpretar: string -> valor
 ;; Propósito: parsea, chequea tipos y evalúa. Si falla el chequeo de tipos,
 ;; el programa nunca se ejecuta.
 (define interpretar
   (lambda (texto)
     (let ((pgm (scan&parse texto)))
-=======
+
 ;; interpretar: string -> valor
 ;; Propósito: parsea, chequea tipos y evalúa. Si falla el chequeo de tipos,
 ;; el programa nunca se ejecuta.
 (define interpretar
   (lambda (texto)
     (let ((pgm (scan&parse texto)))
->>>>>>> Stashed changes
+
       (chequear-programa pgm)
       (eval-program pgm))))
 
 (define correr
   (lambda (texto)
-<<<<<<< Updated upstream
+
     (valor->texto (interpretar texto))))
->>>>>>> Stashed changes
-=======
+
     (valor->texto (interpretar texto))))
->>>>>>> Stashed changes
