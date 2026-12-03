@@ -21,6 +21,9 @@
 ;; chequear-programa: programa -> programa
 ;; Propósito: valida estáticamente los tipos del programa antes de evaluarlo.
 ;; Si hay error de tipos, type-of-programa lanza eopl:error y detiene la ejecución.
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 (define chequear-programa
   (lambda (pgm)
@@ -36,6 +39,7 @@
            (t (type-of-programa pgm)))
       (tipo->texto t))))
 
+<<<<<<< Updated upstream
 <<<<<<< Updated upstream
 (define interpretar
   (lambda (texto)
@@ -56,10 +60,22 @@
 (define interpretar
   (lambda (texto)
     (let ((pgm (scan&parse texto)))
+=======
+;; interpretar: string -> valor
+;; Propósito: parsea, chequea tipos y evalúa. Si falla el chequeo de tipos,
+;; el programa nunca se ejecuta.
+(define interpretar
+  (lambda (texto)
+    (let ((pgm (scan&parse texto)))
+>>>>>>> Stashed changes
       (chequear-programa pgm)
       (eval-program pgm))))
 
 (define correr
   (lambda (texto)
+<<<<<<< Updated upstream
+    (valor->texto (interpretar texto))))
+>>>>>>> Stashed changes
+=======
     (valor->texto (interpretar texto))))
 >>>>>>> Stashed changes
