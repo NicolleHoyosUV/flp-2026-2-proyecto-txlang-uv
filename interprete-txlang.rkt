@@ -9,7 +9,8 @@
          "src/valores.rkt"
          "src/primitivas.rkt"
          "src/interprete.rkt"
-         "src/interfaz.rkt")
+         "src/interfaz.rkt"
+         "src/tipos.rkt")
 
 (provide (all-from-out "src/sintaxis.rkt")
          (all-from-out "src/unparse.rkt")
@@ -18,4 +19,5 @@
          (all-from-out "src/valores.rkt")
          (all-from-out "src/primitivas.rkt")
          (all-from-out "src/interprete.rkt")
-         (all-from-out "src/interfaz.rkt"))
+         (all-from-out "src/interfaz.rkt")
+         (all-from-out "src/tipos.rkt"))
